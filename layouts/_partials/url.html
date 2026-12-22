@@ -1,0 +1,13 @@
+{{- /* Turns a path from content into a URL that survives a baseURL with a
+       sub-path (GitHub Pages project sites live at /<repo>/).
+
+       Note: Hugo's relURL does NOT prepend the baseURL's sub-path when its
+       input starts with "/", so the leading slash is trimmed first.
+
+       Usage: {{ partial "url.html" "/forms/x.pdf" }} */ -}}
+{{- $p := . -}}
+{{- if or (hasPrefix $p "http://") (hasPrefix $p "https://") (hasPrefix $p "//") (hasPrefix $p "mailto:") (hasPrefix $p "tel:") (hasPrefix $p "sms:") (hasPrefix $p "#") -}}
+{{- $p -}}
+{{- else -}}
+{{- strings.TrimPrefix "/" $p | relURL -}}
+{{- end -}}

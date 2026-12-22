@@ -1,7 +1,7 @@
 {{- /* Returns the URL for an image named in data/assets.yaml.
        Usage: {{ partial "image-src.html" "logo.jpg" }} */ -}}
 {{- $name := . -}}
-{{- $src := printf "/images/%s" $name | relURL -}}
+{{- $src := partial "url.html" (printf "/images/%s" $name) -}}
 {{- if site.Params.remoteImages -}}
   {{- range hugo.Data.assets.images -}}
     {{- if eq .name $name -}}{{- $src = .url -}}{{- end -}}

@@ -1,0 +1,43 @@
+{{- /* Usage: {{< form kind="appointment" >}}   kind = appointment | contact | contactlens */ -}}
+{{- $kind := .Get "kind" | default "contact" -}}
+{{- $id := site.Params.formspreeID -}}
+{{- $configured := ne $id "" -}}
+{{- $subject := dict "appointment" "Appointment request from the website" "contact" "Website message" "contactlens" "Contact lens order request" -}}
+{{- $subj := index $subject $kind -}}
+{{- $out := slice -}}
+{{- $out = $out | append (printf `<form class="form"%s>` (cond $configured (printf ` action="https://formspree.io/f/%s" method="POST"` $id) "")) -}}
+{{- $out = $out | append (printf `<input type="hidden" name="_subject" value="%s">` $subj) -}}
+{{- $out = $out | append `<p class="sr-only"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>` -}}
+{{- if eq $kind "appointment" -}}
+  {{- $out = $out | append
+    `<div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name"></div>`
+    `<div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>`
+    `<div class="field"><label for="f-phone">Phone <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>`
+    `<div class="field"><label for="f-new">Are You a New Patient? <span class="req">*</span></label><select id="f-new" name="new_patient" required><option value="">Please choose</option><option>Yes</option><option>No</option></select></div>`
+    `<div class="field"><label for="f-days">Preferred Days <span class="req">*</span></label><textarea id="f-days" name="preferred_days" required></textarea></div>`
+    `<div class="field"><label for="f-times">Convenient Times <span class="req">*</span></label><textarea id="f-times" name="convenient_times" required></textarea></div>`
+    `<div class="field"><label for="f-comments">Comments (Appointment type request, eye exam, optical, etc.)</label><textarea id="f-comments" name="comments"></textarea></div>` -}}
+{{- else if eq $kind "contactlens" -}}
+  {{- $out = $out | append
+    `<div class="field"><label for="f-name">Name <span class="req">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>`
+    `<div class="field"><label for="f-dob">Date of Birth <span class="req">*</span></label><input id="f-dob" name="date_of_birth" type="text" placeholder="MM/DD/YYYY" required></div>`
+    `<div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>`
+    `<div class="field"><label for="f-phone">Phone <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>`
+    `<div class="field"><label for="f-rx">Current Prescription</label><textarea id="f-rx" name="current_prescription"></textarea></div>`
+    `<div class="field"><label for="f-brand">Brand of Contacts</label><textarea id="f-brand" name="brand"></textarea></div>` -}}
+{{- else -}}
+  {{- $out = $out | append
+    `<div class="field"><label for="f-name">Name <span class="req">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>`
+    `<div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>`
+    `<div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>`
+    `<div class="field"><label for="f-message">Message <span class="req">*</span></label><textarea id="f-message" name="message" required></textarea></div>` -}}
+{{- end -}}
+{{- if $configured -}}
+  {{- $out = $out | append `<div class="actions"><button class="btn" type="submit">Send</button></div>` -}}
+{{- else -}}
+  {{- $out = $out | append (printf `<div class="actions"><a class="btn" href="mailto:%s?subject=%s">Email us instead</a></div>` site.Params.email (urlquery $subj)) -}}
+  {{- $out = $out | append `<p class="form-note">This form is not connected yet. Add your Formspree form ID to <code>params.formspreeID</code> in <code>hugo.toml</code> to switch it on.</p>` -}}
+{{- end -}}
+{{- $out = $out | append `<p class="form-note">Please do not send personal health information through this form.</p>` -}}
+{{- $out = $out | append `</form>` -}}
+{{- delimit $out "" | safeHTML -}}

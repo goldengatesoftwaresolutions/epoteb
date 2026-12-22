@@ -1,0 +1,67 @@
+# Source of truth for every image carried over from the GoDaddy site.
+#
+#   name   the filename used under static/images/
+#   url    the original GoDaddy CDN URL (transform suffixes stripped so the
+#          download gets the full-resolution original)
+#
+# scripts/fetch-assets.sh reads nothing from this file - it has its own copy of
+# the list - but layouts/_partials/image.html uses it when params.remoteImages
+# is true, so keep the two in step if you add an image.
+images:
+  - name: logo.jpg
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/eyeartwork.jpg
+  - name: hero-lake-merritt.jpg
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/140520_8320_Lake_Merritt_Bridge_Super-HD_Panor.jpg
+  - name: dr-chew.jpg
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/Leils%20CHew%20Headshot%202026.jpg
+  - name: dr-wang.jpg
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/MW%20Solo_2020.jpg
+  - name: gratitude-1.jpg
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/1.jpg
+  - name: gratitude-2.jpg
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/2.jpg
+  - name: gratitude-3.jpg
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/3.jpg
+  - name: gratitude-4.jpg
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/4.jpg
+  - name: schedule-appointment.jpg
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/schedueappt%202.JPG
+  - name: office-oakland.png
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/80-Grand-Av-Front-3.png
+  - name: office-lafayette.jpg
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/desco_plaza.jpg
+  - name: myhillchart.png
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/MHC.png
+  - name: botox.jpeg
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/botox.jpeg
+  - name: latisse.jpg
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/Latisse__Page_Image_.jpg
+  - name: glasses.jpg
+    url: https://img1.wsimg.com/isteam/ip/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/Glasses.jpg
+  - name: service-eye-exam.jpg
+    url: https://img1.wsimg.com/isteam/stock/D1dPGbm
+  - name: service-vision-correction.jpg
+    url: https://img1.wsimg.com/isteam/stock/DxeZZ2w
+  - name: service-glaucoma.jpg
+    url: https://img1.wsimg.com/isteam/stock/kZrZnVy
+  - name: service-contact-lenses.jpg
+    url: https://img1.wsimg.com/isteam/stock/81800
+  - name: service-botox.jpg
+    url: https://img1.wsimg.com/isteam/stock/7734e333e2b6ff30165f8d07eceaed59cc8f86f5f2b0f163beb36c6fe849829e
+  - name: service-optical.jpg
+    url: https://img1.wsimg.com/isteam/stock/8021
+  - name: contact-lens-eye.jpg
+    url: https://img1.wsimg.com/isteam/stock/w65xrjq
+  - name: surgical-services.jpg
+    url: https://img1.wsimg.com/isteam/stock/86928
+
+# PDF forms, downloaded into static/forms/ by the same script.
+forms:
+  - name: new-patient-registration.pdf
+    url: https://img1.wsimg.com/blobby/go/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/New%20Updated%20Patient%20Info%20Packet%2005_2021.pdf
+  - name: dmv-report-of-vision-examination.pdf
+    url: https://img1.wsimg.com/blobby/go/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/DMV%20dl62-1.pdf
+  - name: contact-lens-policy.pdf
+    url: https://img1.wsimg.com/blobby/go/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/Contact%20Lens%20Policy%202024.pdf
+  - name: refraction-policy.pdf
+    url: https://img1.wsimg.com/blobby/go/14ea8c33-9bfd-47a6-a7e5-6ca6c1f3b7f8/Refraction%20Policy%20%26%20Medicare%20Refraction%20(as%20of.pdf

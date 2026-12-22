@@ -1,0 +1,7 @@
+{{- /* Usage: {{ partial "image.html" (dict "name" "logo.jpg" "alt" "…" "class" "…" "width" 400 "height" 300 "loading" "lazy") }} */ -}}
+{{- $src := partial "image-src.html" .name -}}
+{{- printf `<img src="%s" alt="%s"` $src (.alt | default "") | safeHTML -}}
+{{- with .class }}{{ printf ` class="%s"` . | safeHTML }}{{ end -}}
+{{- with .width }}{{ printf ` width="%v"` . | safeHTML }}{{ end -}}
+{{- with .height }}{{ printf ` height="%v"` . | safeHTML }}{{ end -}}
+{{- printf ` loading="%s" decoding="async">` (.loading | default "lazy") | safeHTML -}}

@@ -1,0 +1,16 @@
+{{ define "main" }}
+
+  {{/* Hero: Lake Merritt panorama under a 17% blue wash, with the promo bar and
+       nav laid over it - the same as the original. */}}
+  <section class="hero" style="background-image:linear-gradient(rgba(14,110,235,.17),rgba(14,110,235,.17)),url('{{ partial "image-src.html" "hero-lake-merritt.jpg" }}')">
+    <div class="wrap">
+      <h1>{{ site.Params.hashtag }}<br>{{ site.Title }}<br>{{ site.Params.tagline }}</h1>
+      <p>Telephone <a href="tel:{{ site.Params.phoneTel }}">{{ site.Params.phone }}</a> (call or text)</p>
+      <p>Fax {{ site.Params.fax }}</p>
+      <p>Serving the Bay Area Since {{ site.Params.since }}</p>
+    </div>
+  </section>
+
+  {{ .Content }}
+
+{{ end }}

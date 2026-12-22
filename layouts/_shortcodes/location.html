@@ -1,0 +1,11 @@
+<div class="location">
+<h4>{{ .Get "name" }}</h4>
+{{- with .Get "image" }}{{ partial "image.html" (dict "name" . "alt" ($.Get "alt" | default "") "width" 600 "height" 300) }}{{ end }}
+<p>{{ .Get "street" }}</p>
+<p>{{ .Get "city" }}</p>
+<p>Telephone <a href="tel:{{ .Get "phoneTel" }}">{{ .Get "phone" }}</a></p>
+<p>Fax {{ .Get "fax" }}</p>
+<p class="hours-label">Hours</p>
+{{- range split (.Get "hours") "|" }}<p>{{ trim . " " }}</p>{{ end }}
+{{- with .Get "map" }}<div class="btn-row"><a class="btn" href="{{ . }}" target="_blank" rel="noopener">Map and Directions</a></div>{{ end }}
+</div>

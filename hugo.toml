@@ -1,0 +1,138 @@
+baseURL = "https://epoteb.com/"
+locale = "en-us"
+title = "Eye Physicians of the East Bay"
+enableRobotsTXT = true
+enableGitInfo = false
+
+# This site has no tags or categories.
+disableKinds = ["taxonomy", "term"]
+
+# Hugo writes the compiled site here; the GitHub Actions workflow uploads it.
+publishDir = "public"
+
+[pagination]
+  pagerSize = 20
+
+[markup.goldmark.renderer]
+  unsafe = true            # the original pages contain inline HTML (tables, sup, etc.)
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[params]
+  description = "Community centric eye care serving the Bay Area since 1976. Full service vision services and trusted eye doctors focused on patient care and service excellence."
+  tagline = "Community Centric Eye Care"
+  hashtag = "#EPOTEB"
+  since = "1935"
+  phone = "(510) 893-4318"
+  phonePlain = "510-893-4318"
+  phoneTel = "+15108934318"
+  fax = "(510) 893-1108"
+  faxPlain = "510-893-1108"
+  email = "frontdesk@eyephysicianseastbay.com"
+  adminEmail = "vip@eyephysicianseastbay.com"
+  promoText = "BOTOX PROMOTION - $100 OFF - LIMITED TIME ONLY - CALL/TEXT 510-893-4318"
+  payBillURL = "https://weavebillpay.com/2e00af3c"
+  portalSignupURL = "https://www.myhillchart.com/MyChart/signup"
+  portalLoginURL = "https://www.myhillchart.com/MyChart/Authentication/Login?"
+  onlinePaymentURL = "https://pay.balancecollect.com/m/epoftheeb"
+
+  # Forms: GitHub Pages is static, so form posts go to a third-party endpoint.
+  # Create a form at https://formspree.io and paste its ID here to switch the
+  # forms from "mailto" fallback to real submissions.
+  formspreeID = ""
+
+  # The "sign up for our app" pop-up that the original shows on load.
+  # Set to false to stop showing it.
+  appPopup = true
+
+  # Images: false = serve from /images (run scripts/fetch-assets.sh once).
+  # true  = hotlink the original GoDaddy CDN, useful only for a quick preview.
+  remoteImages = false
+
+[[menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 10
+[[menus.main]]
+  name = "Meet Our Doctors"
+  pageRef = "/meet-our-doctors"
+  weight = 20
+[[menus.main]]
+  name = "Our Services"
+  pageRef = "/our-services"
+  weight = 30
+[[menus.main]]
+  name = "New Patients"
+  pageRef = "/new-patients"
+  weight = 40
+[[menus.main]]
+  name = "PAY YOUR BILL"
+  url = "https://weavebillpay.com/2e00af3c"
+  weight = 50
+  [menus.main.params]
+    external = true
+[[menus.main]]
+  name = "Patient Education"
+  pageRef = "/patient-education"
+  weight = 60
+[[menus.main]]
+  name = "Office Policies"
+  pageRef = "/office-policies"
+  weight = 70
+[[menus.main]]
+  name = "Locations"
+  pageRef = "/locations"
+  weight = 80
+[[menus.main]]
+  name = "Patient Portal"
+  pageRef = "/patient-portal"
+  weight = 90
+[[menus.main]]
+  name = "Contact Us"
+  pageRef = "/contact-us"
+  weight = 100
+[[menus.main]]
+  name = "Privacy Policy"
+  pageRef = "/privacy-policy"
+  weight = 110
+
+[[menus.footer]]
+  name = "Meet Our Doctors"
+  pageRef = "/meet-our-doctors"
+  weight = 10
+[[menus.footer]]
+  name = "Our Services"
+  pageRef = "/our-services"
+  weight = 20
+[[menus.footer]]
+  name = "New Patients"
+  pageRef = "/new-patients"
+  weight = 30
+[[menus.footer]]
+  name = "PAY YOUR BILL"
+  url = "https://weavebillpay.com/2e00af3c"
+  weight = 40
+  [menus.footer.params]
+    external = true
+[[menus.footer]]
+  name = "Patient Education"
+  pageRef = "/patient-education"
+  weight = 50
+[[menus.footer]]
+  name = "Office Policies"
+  pageRef = "/office-policies"
+  weight = 60
+[[menus.footer]]
+  name = "Locations"
+  pageRef = "/locations"
+  weight = 70
+[[menus.footer]]
+  name = "Patient Portal"
+  pageRef = "/patient-portal"
+  weight = 80
+[[menus.footer]]
+  name = "Contact Us"
+  pageRef = "/contact-us"
+  weight = 90

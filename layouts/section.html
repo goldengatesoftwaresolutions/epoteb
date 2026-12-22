@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <div class="page-head">
+    <div class="wrap"><h1>{{ .Title }}</h1></div>
+  </div>
+  <section class="section">
+    <div class="wrap narrow prose">
+      {{ .Content }}
+      <ul>
+        {{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+      </ul>
+    </div>
+  </section>
+{{ end }}

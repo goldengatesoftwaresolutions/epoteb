@@ -1,0 +1,15 @@
+{{- $class := .Get "class" | default "" -}}
+{{- $mod := "" -}}
+{{- if eq $class "alt" }}{{ $mod = " section--alt" }}{{ end -}}
+{{- if eq $class "dark" }}{{ $mod = " section--dark" }}{{ end -}}
+{{- $wrap := cond (eq (.Get "wide") "true") "wrap" "wrap narrow" -}}
+{{- printf `<section class="section%s"` $mod | safeHTML }}{{ with .Get "id" }}{{ printf ` id="%s"` . | safeHTML }}{{ end }}>
+{{- printf `<div class="%s">` $wrap | safeHTML -}}
+{{- with .Get "title" }}<h2 class="section-title">{{ . }}</h2>{{ end -}}
+{{- with .Get "lead" }}<p class="feature-lead">{{ . }}</p>{{ end -}}
+{{- with .Get "sub" }}<p class="feature-sub">{{ . }}</p>{{ end -}}
+<div class="prose">
+{{ .Inner }}
+</div>
+</div>
+</section>

@@ -1,0 +1,22 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-contact">
+      <p>Tel. <a href="tel:{{ site.Params.phoneTel }}">{{ site.Params.phonePlain }}</a></p>
+      <p>Fax {{ site.Params.faxPlain }}</p>
+      <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+    </div>
+
+    <p class="footer-copy">Copyright &copy; {{ now.Year }} {{ site.Title }} - All Rights Reserved.</p>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        {{ range site.Menus.footer }}
+          <li>
+            <a href="{{ with .Page }}{{ .RelPermalink }}{{ else }}{{ .URL }}{{ end }}"
+               {{ if .Params.external }}target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
+          </li>
+        {{ end }}
+      </ul>
+    </nav>
+  </div>
+</footer>

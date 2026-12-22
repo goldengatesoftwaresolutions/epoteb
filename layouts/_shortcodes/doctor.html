@@ -1,0 +1,8 @@
+{{- $img := .Get "image" -}}
+<div class="doctor{{ if not $img }} doctor--noimg{{ end }}">
+{{- with $img }}<div>{{ partial "image.html" (dict "name" . "alt" ($.Get "name") "width" 400) }}</div>{{ end }}
+<div class="doctor-body">
+<h3>{{ .Get "name" }}</h3>
+{{ .Inner }}
+</div>
+</div>

@@ -1,0 +1,74 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let one deployment finish before the next starts.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.172.2
+    steps:
+      - name: Install Hugo
+        run: |
+          curl -sSLo /tmp/hugo.deb \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i /tmp/hugo.deb
+          hugo version
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Fetch assets if they are not committed
+        run: |
+          imgs=$(ls -A static/images 2>/dev/null | grep -v '^\.' | wc -l)
+          pdfs=$(ls static/forms/*.pdf 2>/dev/null | wc -l)
+          if [ "$imgs" -eq 0 ] || [ "$pdfs" -eq 0 ]; then
+            echo "Assets missing from the repo - pulling them from the old site."
+            echo "This is a stopgap: commit them so the build stops depending on GoDaddy."
+            ./scripts/fetch-assets.sh
+          else
+            echo "Using the assets committed to the repo ($imgs images, $pdfs PDFs)"
+          fi
+
+      - name: Build
+        env:
+          HUGO_ENVIRONMENT: production
+        run: hugo --minify --gc --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

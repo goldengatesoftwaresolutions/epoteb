@@ -1,0 +1,7 @@
+{{- $link := .Get "link" -}}
+<div class="card">
+{{- with .Get "image" }}{{ partial "image.html" (dict "name" . "alt" ($.Get "alt" | default "") "width" 365 "height" 365) }}{{ end -}}
+{{- with .Get "title" }}<h4>{{ . | safeHTML }}</h4>{{ end -}}
+{{- with .Get "text" }}{{ range split . "|" }}<p>{{ trim . " " | safeHTML }}</p>{{ end }}{{ end -}}
+{{- with $link }}<a class="btn" href="{{ if hasPrefix . "/" }}{{ . | relURL }}{{ else }}{{ . }}{{ end }}"{{ if not (hasPrefix . "/") }} target="_blank" rel="noopener"{{ end }}>{{ $.Get "linkText" | default "Learn more" }}</a>{{ end -}}
+</div>

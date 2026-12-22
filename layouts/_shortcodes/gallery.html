@@ -1,0 +1,14 @@
+{{- $images := split (.Get "images") "," -}}
+<div class="carousel" tabindex="0" aria-roledescription="carousel" aria-label="{{ .Get "label" | default "Gallery" }}">
+<div class="carousel-track">
+{{- range $i, $n := $images -}}
+<div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ len $images }}">{{ partial "image.html" (dict "name" (trim $n " ") "alt" "") }}</div>
+{{- end -}}
+</div>
+<div class="carousel-nav"><button type="button" data-carousel="prev" aria-label="Previous">&#8249;</button><button type="button" data-carousel="next" aria-label="Next">&#8250;</button></div>
+<div class="carousel-thumbs">
+{{- range $i, $n := $images -}}
+<button type="button" aria-label="Go to slide {{ add $i 1 }}">{{ partial "image.html" (dict "name" (trim $n " ") "alt" "" "width" 70 "height" 70) }}</button>
+{{- end -}}
+</div>
+</div>

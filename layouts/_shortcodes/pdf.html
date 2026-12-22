@@ -1,0 +1,4 @@
+{{- $src := .Get "src" -}}
+{{- $url := cond (hasPrefix $src "http") $src (relURL $src) -}}
+<object class="pdf-embed" data="{{ $url }}" type="application/pdf"><p class="embed-fallback">This form needs a PDF viewer. <a class="btn" href="{{ $url }}" target="_blank" rel="noopener">Open the PDF</a></p></object>
+<p class="embed-fallback"><a href="{{ $url }}" target="_blank" rel="noopener">Open this form in a new tab</a></p>

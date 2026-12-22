@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <div class="page-head"><div class="wrap"><h1>Page not found</h1></div></div>
+  <section class="section">
+    <div class="wrap narrow prose">
+      <p>Sorry, that page doesn't exist. Try the menu above, or call us at
+        <a href="tel:{{ site.Params.phoneTel }}">{{ site.Params.phone }}</a>.</p>
+      <div class="btn-row"><a class="btn" href="{{ "/" | relURL }}">Back to the home page</a></div>
+    </div>
+  </section>
+{{ end }}

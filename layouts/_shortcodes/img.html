@@ -1,0 +1,2 @@
+{{- partial "image.html" (dict "name" (.Get "name") "alt" (.Get "alt") "class" (.Get "class") "width" (.Get "width") "height" (.Get "height")) -}}
+{{- with .Get "caption" }}<p class="center"><small>{{ . }}</small></p>{{ end -}}

@@ -1,0 +1,10 @@
+{{ define "main" }}
+  {{ if not .Params.hideTitle }}
+  <div class="page-head">
+    <div class="wrap">
+      <h1>{{ .Title }}</h1>
+    </div>
+  </div>
+  {{ end }}
+  {{ .Content }}
+{{ end }}

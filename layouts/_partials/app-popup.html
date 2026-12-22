@@ -1,0 +1,10 @@
+{{ if ne site.Params.appPopup false }}
+<div class="app-popup" id="app-popup" role="dialog" aria-modal="true" aria-labelledby="app-popup-title" data-open="false">
+  <div class="app-popup-inner">
+    <button class="app-popup-close" type="button" aria-label="Close">&times;</button>
+    {{ partial "image.html" (dict "name" "schedule-appointment.jpg" "alt" "Schedule an appointment" "width" 515 "height" 234) }}
+    <h3 id="app-popup-title">Text us &amp; we'll send you a link to sign up for our app!</h3>
+    <p><a href="sms:{{ site.Params.phoneTel }}">{{ site.Params.phonePlain }}</a></p>
+  </div>
+</div>
+{{ end }}

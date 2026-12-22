@@ -30,8 +30,11 @@ with no config change.
 
 ### Custom domain
 
-`static/CNAME` contains `epoteb.com`. Keep it if the domain is moving to GitHub Pages, and
-point DNS at GitHub:
+The custom domain is **not** switched on yet: `epoteb.com` still resolves to GoDaddy, so a
+live `static/CNAME` would make GitHub serve the site at a domain that does not reach it.
+The file is parked as `static/CNAME.disabled`.
+
+At cutover, rename it back to `static/CNAME`, commit, and point DNS at GitHub:
 
 ```
 A     @   185.199.108.153
@@ -41,7 +44,7 @@ A     @   185.199.111.153
 CNAME www  <username>.github.io.
 ```
 
-Delete `static/CNAME` if you are staying on the `github.io` URL.
+Leave it as `.disabled` if you are staying on the `github.io` URL.
 
 ## How the site is put together
 

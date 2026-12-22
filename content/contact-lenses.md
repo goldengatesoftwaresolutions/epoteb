@@ -16,7 +16,7 @@ Please refer to our Contact Lens Policy below for information related to our ser
 {{< pdf src="/forms/contact-lens-policy.pdf" >}}
 {{% /section %}}
 
-{{% section title="Contact Lens Request Form" lead="SEND A MESSAGE TO GET STARTED ON YOUR ORDER" %}}
+{{% section title="Contact Lens Request Form" lead="SEND A MESSAGE TO GET STARTED ON YOUR ORDER" center="true" %}}
 {{< form kind="contactlens" >}}
 
 #### Eye Physicians of the East Bay

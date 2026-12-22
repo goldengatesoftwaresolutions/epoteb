@@ -4,6 +4,6 @@ description: "Schedule your eye care appointment today for personalized ophthalm
 url: "/appointment-form"
 ---
 
-{{% section lead="WE WILL CONTACT YOU WITHIN 48 HOURS" %}}
+{{% section lead="WE WILL CONTACT YOU WITHIN 48 HOURS" center="true" %}}
 {{< form kind="appointment" >}}
 {{% /section %}}

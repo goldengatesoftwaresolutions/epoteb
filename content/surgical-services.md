@@ -28,7 +28,7 @@ Procedures include:
 - SLT Glaucoma Laser
 {{% /section %}}
 
-{{% section class="alt" lead="Premium Lens Implants" %}}
+{{% section class="alt" lead="Premium Lens Implants" center="true" %}}
 Explore how you can enhance your quality of life with innovative lens implants providing exceptional vision and reducing the need for glasses.
 
 Click below to view videos from actual patients who share their life changing experiences after choosing a premium lens.

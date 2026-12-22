@@ -1,0 +1,26 @@
+{{ if ne site.Params.appPopup false }}
+<section class="cta-band" data-reveal>
+  <div class="wrap">
+    <h2>Your vision is our focus</h2>
+    <p>Request a visit at our Oakland or Lafayette office and we'll be in touch within 48 hours.</p>
+
+    <div class="btn-row">
+      <a class="btn" href="{{ partial "url.html" "/appointment-form" }}">Request an appointment</a>
+      <a class="btn btn--light" href="tel:{{ site.Params.phoneTel }}">Call {{ site.Params.phone }}</a>
+    </div>
+
+    <div class="app-card">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect>
+          <path d="M10.5 18.5h3"></path>
+        </svg>
+      </span>
+      <div>
+        <h3>Get the practice app</h3>
+        <p>Text us at <a href="sms:{{ site.Params.phoneTel }}">{{ site.Params.phonePlain }}</a> and we'll send you a sign-up link.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

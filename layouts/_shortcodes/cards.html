@@ -1,5 +1,5 @@
 {{- $cols := .Get "cols" | default "3" -}}
-<section class="section{{ if eq (.Get "class") "alt" }} section--alt{{ end }}">
+<section class="section{{ if eq (.Get "class") "alt" }} section--alt{{ end }}" data-reveal>
 <div class="wrap">
 {{- with .Get "title" }}<h2 class="section-title">{{ . }}</h2>{{ end }}
 <div class="cards cards--{{ $cols }}">

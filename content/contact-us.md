@@ -4,7 +4,7 @@ description: "Contact Eye Physicians of the East Bay by secure message or reach 
 url: "/contact-us"
 ---
 
-{{% section lead="Feel Free to Reach Us Via Secure Messaging Below" sub="Drop us a line!" %}}
+{{% section lead="Feel Free to Reach Us Via Secure Messaging Below" sub="Drop us a line!" center="true" %}}
 {{< form kind="contact" >}}
 {{% /section %}}
 

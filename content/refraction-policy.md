@@ -8,7 +8,7 @@ url: "/refraction-policy"
 {{< pdf src="/forms/refraction-policy.pdf" >}}
 {{% /section %}}
 
-{{% section class="alt" %}}
+{{% section class="alt" center="true" %}}
 Questions about this policy? Call our billing department at
 [(510) 893-4318](tel:+15108934318) Option 5.
 

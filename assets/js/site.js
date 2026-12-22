@@ -1,7 +1,24 @@
-/* Small bits of behaviour the original site has. Nothing here is required for
-   the content to be readable - the site works with JavaScript switched off. */
+/* Behaviour for the site. Everything here is an enhancement: with JavaScript
+   off the markup is still complete, readable and navigable. */
 (function () {
   "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- keep --header-h in step with the real header -------------------- */
+  var topbar = document.querySelector(".topbar");
+
+  function measureHeader() {
+    if (!topbar) return;
+    var h = Math.round(topbar.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty("--header-h", h + "px");
+  }
+
+  /* ---- solidify the header once the page scrolls ----------------------- */
+  function onScroll() {
+    if (!topbar) return;
+    topbar.classList.toggle("is-stuck", window.scrollY > 24);
+  }
 
   /* ---- mobile menu ------------------------------------------------------ */
   var toggle = document.querySelector(".nav-toggle");
@@ -11,6 +28,7 @@
       var open = nav.getAttribute("data-open") === "true";
       nav.setAttribute("data-open", String(!open));
       toggle.setAttribute("aria-expanded", String(!open));
+      measureHeader();
     });
   }
 
@@ -27,21 +45,22 @@
       return li !== more;
     });
 
-    // reset to the measured-from-scratch state
     items.forEach(function (li) { li.removeAttribute("data-overflow"); });
     moreMenu.textContent = "";
     more.hidden = true;
 
-    if (window.matchMedia("(max-width: 860px)").matches) return;
+    if (window.matchMedia("(max-width: 1040px)").matches) return;
 
-    var wrap = nav.parentElement;                       // .site-header .wrap
+    var wrap = nav.parentElement;
     var brand = wrap.querySelector(".brand");
+    var cta = wrap.querySelector(".header-cta");
     var wrapStyle = getComputedStyle(wrap);
     var rowGap = parseFloat(wrapStyle.columnGap || wrapStyle.gap || "24") || 24;
     var available = wrap.clientWidth
       - parseFloat(wrapStyle.paddingLeft || 0)
       - parseFloat(wrapStyle.paddingRight || 0)
       - (brand ? brand.getBoundingClientRect().width : 0)
+      - (cta ? cta.getBoundingClientRect().width + rowGap : 0)
       - rowGap;
 
     var gap = parseFloat(getComputedStyle(list).columnGap || "24") || 24;
@@ -49,7 +68,6 @@
     var total = widths.reduce(function (a, b) { return a + b + gap; }, -gap);
     if (total <= available) return;
 
-    // something has to move into "More"
     more.hidden = false;
     var budget = available - more.getBoundingClientRect().width - gap;
     var used = 0;
@@ -66,7 +84,8 @@
   }
 
   if (moreBtn) {
-    moreBtn.addEventListener("click", function () {
+    moreBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
       var open = more.getAttribute("data-open") === "true";
       more.setAttribute("data-open", String(!open));
       moreBtn.setAttribute("aria-expanded", String(!open));
@@ -77,14 +96,48 @@
         moreBtn.setAttribute("aria-expanded", "false");
       }
     });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        more.setAttribute("data-open", "false");
+        moreBtn.setAttribute("aria-expanded", "false");
+      }
+    });
   }
 
-  layoutNav();
-  var resizeTimer;
-  window.addEventListener("resize", function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(layoutNav, 150);
-  });
+  /* ---- reveal on scroll -------------------------------------------------- */
+  function setUpReveals() {
+    var targets = [].slice.call(document.querySelectorAll("[data-reveal]"));
+    // give the cards and bios their own stagger inside a revealed section
+    [].forEach.call(document.querySelectorAll(".card, .doctor, .location"), function (el) {
+      if (!el.hasAttribute("data-reveal")) {
+        el.setAttribute("data-reveal", "");
+        targets.push(el);
+      }
+    });
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      targets.forEach(function (el) { el.classList.add("is-in"); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var siblings = el.parentElement
+          ? [].slice.call(el.parentElement.children).filter(function (n) {
+              return n.hasAttribute && n.hasAttribute("data-reveal");
+            })
+          : [];
+        var i = siblings.indexOf(el);
+        el.style.transitionDelay = (i > 0 ? Math.min(i, 5) * 70 : 0) + "ms";
+        el.classList.add("is-in");
+        io.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+
+    targets.forEach(function (el) { io.observe(el); });
+  }
 
   /* ---- carousel --------------------------------------------------------- */
   [].forEach.call(document.querySelectorAll(".carousel"), function (car) {
@@ -95,7 +148,10 @@
 
     function goTo(i) {
       var n = Math.max(0, Math.min(slides.length - 1, i));
-      track.scrollTo({ left: slides[n].offsetLeft - track.offsetLeft, behavior: "smooth" });
+      track.scrollTo({
+        left: slides[n].offsetLeft - track.offsetLeft,
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
     }
     function current() {
       var mid = track.scrollLeft + track.clientWidth / 2;
@@ -128,24 +184,24 @@
     mark();
   });
 
-  /* ---- app pop-up ------------------------------------------------------- */
-  var popup = document.getElementById("app-popup");
-  if (popup) {
-    var KEY = "epoteb-app-popup-seen";
-    var seen = false;
-    try { seen = sessionStorage.getItem(KEY) === "1"; } catch (e) { /* private mode */ }
+  /* ---- boot -------------------------------------------------------------- */
+  measureHeader();
+  onScroll();
+  layoutNav();
+  setUpReveals();
 
-    function closePopup() {
-      popup.setAttribute("data-open", "false");
-      try { sessionStorage.setItem(KEY, "1"); } catch (e) { /* ignore */ }
-    }
-    if (!seen) {
-      setTimeout(function () { popup.setAttribute("data-open", "true"); }, 600);
-    }
-    popup.querySelector(".app-popup-close").addEventListener("click", closePopup);
-    popup.addEventListener("click", function (e) { if (e.target === popup) closePopup(); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && popup.getAttribute("data-open") === "true") closePopup();
-    });
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      measureHeader();
+      layoutNav();
+    }, 150);
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { measureHeader(); layoutNav(); });
   }
 })();

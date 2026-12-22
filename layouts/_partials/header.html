@@ -1,10 +1,13 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="{{ partial "url.html" "/" }}">
-      {{ partial "image.html" (dict "name" "logo.jpg" "alt" site.Params.tagline "width" 74 "height" 50 "loading" "eager") }}
+      {{ partial "image.html" (dict "name" "logo.jpg" "alt" "" "width" 74 "height" 50 "loading" "eager") }}
+      <span class="brand-name">{{ site.Title }}<small>{{ site.Params.tagline }}</small></span>
     </a>
 
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="bars" aria-hidden="true"></span> Menu
+    </button>
 
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
@@ -17,10 +20,14 @@
           </li>
         {{ end }}
         <li class="more" hidden>
-          <button class="more-btn" type="button" aria-expanded="false">More</button>
+          <button class="more-btn" type="button" aria-expanded="false">More <span class="chev" aria-hidden="true"></span></button>
           <div class="more-menu"></div>
         </li>
       </ul>
     </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--sm" href="{{ partial "url.html" "/appointment-form" }}">Request an appointment</a>
+    </div>
   </div>
 </header>

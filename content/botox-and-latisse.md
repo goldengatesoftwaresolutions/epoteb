@@ -32,6 +32,6 @@ The results of LATISSE solution are visible after 4 weeks, with full results app
 Call us today to find out if LATISSE solution is right for you.
 {{% /section %}}
 
-{{% section class="alt" lead="Make Your Appointment Today" %}}
+{{% section class="alt" lead="Make Your Appointment Today" center="true" %}}
 Call [(510) 893-4318](tel:+15108934318) Option 2
 {{% /section %}}

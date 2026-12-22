@@ -5,7 +5,7 @@ url: "/patient-portal"
 hideTitle: true
 ---
 
-{{% section %}}
+{{% section center="true" %}}
 {{< img name="myhillchart.jpg" alt="Logo for Hill Physicians and MyHillChart patient portal." >}}
 
 # Access Patient Portal

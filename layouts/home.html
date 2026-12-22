@@ -1,13 +1,27 @@
 {{ define "main" }}
 
-  {{/* Hero: Lake Merritt panorama under a 17% blue wash, with the promo bar and
-       nav laid over it - the same as the original. */}}
-  <section class="hero" style="background-image:linear-gradient(rgba(14,110,235,.17),rgba(14,110,235,.17)),url('{{ partial "image-src.html" "hero-lake-merritt.jpg" }}')">
+  {{/* Lake Merritt at dusk, with a top-and-bottom scrim so the photograph
+       still reads behind the type. */}}
+  <section class="hero" style="background-image:url('{{ partial "image-src.html" "hero-lake-merritt.jpg" }}')">
     <div class="wrap">
-      <h1>{{ site.Params.hashtag }}<br>{{ site.Title }}<br>{{ site.Params.tagline }}</h1>
-      <p>Telephone <a href="tel:{{ site.Params.phoneTel }}">{{ site.Params.phone }}</a> (call or text)</p>
-      <p>Fax {{ site.Params.fax }}</p>
-      <p>Serving the Bay Area Since {{ site.Params.since }}</p>
+      <p class="eyebrow">{{ site.Params.hashtag }}</p>
+      <h1>
+        {{ site.Title }}
+        <span class="line-sub">{{ site.Params.tagline }}</span>
+      </h1>
+
+      <div class="hero-meta">
+        <span>Telephone <a href="tel:{{ site.Params.phoneTel }}">{{ site.Params.phone }}</a> (call or text)</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Fax {{ site.Params.fax }}</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Serving the Bay Area since {{ site.Params.since }}</span>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn" href="{{ partial "url.html" "/appointment-form" }}">Request an appointment</a>
+        <a class="btn btn--light" href="{{ partial "url.html" "/our-services" }}">Our services</a>
+      </div>
     </div>
   </section>
 

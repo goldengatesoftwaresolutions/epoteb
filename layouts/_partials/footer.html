@@ -1,22 +1,36 @@
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-contact">
-      <p>Tel. <a href="tel:{{ site.Params.phoneTel }}">{{ site.Params.phonePlain }}</a></p>
-      <p>Fax {{ site.Params.faxPlain }}</p>
-      <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        {{ partial "image.html" (dict "name" "logo.jpg" "alt" "") }}
+        <span class="name">{{ site.Title }}</span>
+        <p>{{ site.Params.tagline }} — serving the Bay Area since {{ site.Params.since }}.</p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Get in touch</h4>
+        <p>Tel. <a href="tel:{{ site.Params.phoneTel }}">{{ site.Params.phonePlain }}</a></p>
+        <p>Fax {{ site.Params.faxPlain }}</p>
+        <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+        <p style="margin-top:var(--s-4)"><a href="{{ partial "url.html" "/locations" }}">Oakland &amp; Lafayette offices</a></p>
+      </div>
+
+      <div class="footer-nav">
+        <h4>Quick links</h4>
+        <ul>
+          {{ range site.Menus.footer }}
+            <li>
+              <a href="{{ with .Page }}{{ .RelPermalink }}{{ else }}{{ .URL }}{{ end }}"
+                 {{ if .Params.external }}target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
+            </li>
+          {{ end }}
+        </ul>
+      </div>
     </div>
 
-    <p class="footer-copy">Copyright &copy; {{ now.Year }} {{ site.Title }} - All Rights Reserved.</p>
-
-    <nav class="footer-nav" aria-label="Footer">
-      <ul>
-        {{ range site.Menus.footer }}
-          <li>
-            <a href="{{ with .Page }}{{ .RelPermalink }}{{ else }}{{ .URL }}{{ end }}"
-               {{ if .Params.external }}target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
-          </li>
-        {{ end }}
-      </ul>
-    </nav>
+    <div class="footer-bottom">
+      <p class="mb-0">&copy; {{ now.Year }} {{ site.Title }}. All rights reserved.</p>
+      <p class="mb-0"><a href="{{ partial "url.html" "/privacy-policy" }}">Privacy Policy</a></p>
+    </div>
   </div>
 </footer>

@@ -10,7 +10,7 @@ Complete your registration forms at home and bring a printed copy on the day of 
 {{< pdf src="/forms/new-patient-registration.pdf" >}}
 {{% /section %}}
 
-{{% section class="alt" %}}
+{{% section class="alt" center="true" %}}
 Prefer to submit online instead?
 
 {{< btn href="https://tinyurl.com/epoteb" text="Submit forms electronically" >}}

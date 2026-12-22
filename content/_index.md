@@ -4,7 +4,7 @@ seoTitle: "Eye Doctor - Eye Physicians of the East Bay"
 description: "Community centric eye care serving the Bay Area since 1976. Full service vision services and trusted eye doctors focused on patient care and service excellence."
 ---
 
-{{% section lead="We're excited to introduce you to Dr. Leila Chew" sub="Our new colleague is ready to see you on 10/1/2026!" %}}
+{{% section lead="We're excited to introduce you to Dr. Leila Chew" center="true" sub="Our new colleague is ready to see you on 10/1/2026!" %}}
 {{< img name="dr-chew.jpg" alt="Dr. Leila Chew" width="984" height="738" >}}
 
 {{< btn href="/appointment-form" text="Now Accepting New Patients" >}}
@@ -22,12 +22,12 @@ Our physicians also have many years of experience in prescribing eyeglasses or c
 We appreciate the trust you have placed in us. Your eyesight is a precious gift; at Eye Physicians of the East Bay, Your Vision is Our Focus.
 {{% /section %}}
 
-{{% section lead="SCHEDULE YOUR VISIT TODAY" sub="WE ARE HAPPY TO SEE YOU" %}}
+{{% section lead="SCHEDULE YOUR VISIT TODAY" center="true" sub="WE ARE HAPPY TO SEE YOU" %}}
 Our Ophthalmologists and Optometrists love new patients. Schedule your routine eye exam today and improve the way you see.
 
 {{< btn href="/appointment-form" text="Appointment Request" >}}
 {{% /section %}}
 
-{{% section class="dark" title="Gratitude Gallery" wide="true" %}}
+{{% section class="dark" title="Gratitude Gallery" wide="true" center="true" %}}
 {{< gallery images="gratitude-1.jpg, gratitude-2.jpg, gratitude-3.jpg, gratitude-4.jpg" label="Gratitude Gallery" >}}
 {{% /section %}}

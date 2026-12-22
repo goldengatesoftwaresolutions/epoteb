@@ -1,5 +1,8 @@
 {{ with site.Params.promoText }}
 <div class="promo">
-  <p class="mb-0">{{ . }}</p>
+  <div class="wrap">
+    <span class="tag">Offer</span>
+    <p>{{ . }}</p>
+  </div>
 </div>
 {{ end }}

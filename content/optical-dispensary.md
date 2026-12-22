@@ -11,7 +11,7 @@ hideTitle: true
 # Optical Dispensary
 {{% /section %}}
 
-{{% section lead="To schedule an appointment, please call/text 510-893-4318 ext. 7" %}}
+{{% section lead="To schedule an appointment, please call/text 510-893-4318 ext. 7" center="true" %}}
 Hours may be subject to change.
 
 **OAKLAND**
@@ -27,7 +27,7 @@ Our optical dispensary features a large selection of the newest frame styles as 
 Please stop by and chat with one of our friendly opticians to explore our frame and lens packages.
 {{% /section %}}
 
-{{% section class="alt" title="Best-Selling Brands" %}}
+{{% section class="alt" title="Best-Selling Brands" center="true" %}}
 <!-- TODO (content gap): the original renders this as a brand logo strip built by a
      GoDaddy gallery widget; the logo files were not reachable. Add the logos to
      static/images/ and list them in the gallery shortcode, e.g.

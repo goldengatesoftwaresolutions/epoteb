@@ -23,9 +23,9 @@ gratitude-2.jpg	$IP/2.jpg
 gratitude-3.jpg	$IP/3.jpg
 gratitude-4.jpg	$IP/4.jpg
 schedule-appointment.jpg	$IP/schedueappt%202.JPG
-office-oakland.png	$IP/80-Grand-Av-Front-3.png
+office-oakland.jpg	$IP/80-Grand-Av-Front-3.png
 office-lafayette.jpg	$IP/desco_plaza.jpg
-myhillchart.png	$IP/MHC.png
+myhillchart.jpg	$IP/MHC.png
 botox.jpeg	$IP/botox.jpeg
 latisse.jpg	$IP/Latisse__Page_Image_.jpg
 glasses.jpg	$IP/Glasses.jpg

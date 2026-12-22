@@ -9,7 +9,7 @@ url: "/locations"
 <div class="cards cards--2">
 {{< location
       name="Oakland"
-      image="office-oakland.png"
+      image="office-oakland.jpg"
       alt="Modern office building with address 80 Grand Avenue displayed."
       street="80 Grand Avenue, Suite 700"
       city="Oakland, CA 94612"

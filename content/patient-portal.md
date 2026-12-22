@@ -6,7 +6,7 @@ hideTitle: true
 ---
 
 {{% section %}}
-{{< img name="myhillchart.png" alt="Logo for Hill Physicians and MyHillChart patient portal." >}}
+{{< img name="myhillchart.jpg" alt="Logo for Hill Physicians and MyHillChart patient portal." >}}
 
 # Access Patient Portal
 

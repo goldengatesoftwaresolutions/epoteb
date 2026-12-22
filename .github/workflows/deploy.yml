@@ -39,6 +39,10 @@ jobs:
       - name: Configure Pages
         id: pages
         uses: actions/configure-pages@v5
+        with:
+          # Turns Pages on for the repo the first time this runs, so there is no
+          # manual step in Settings -> Pages.
+          enablement: true
 
       - name: Fetch assets if they are not committed
         run: |

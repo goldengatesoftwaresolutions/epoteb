@@ -164,6 +164,29 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-7) 0; }
   }
 }
 
+/* ------------------------------------------------- 3b. external links */
+
+:root { --ext-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3z'/%3E%3Cpath d='M19 19H5V5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6z'/%3E%3C/svg%3E"); }
+
+/* A small outbound mark on anything that leaves the site. Drawn with a mask
+   rather than a text glyph so screen readers do not announce it; the menu
+   links carry their own visually hidden "opens in a new tab". */
+.ext-icon,
+.prose a[href^="http://"]:not([href*="epoteb.com"])::after,
+.prose a[href^="https://"]:not([href*="epoteb.com"])::after {
+  content: "";
+  display: inline-block;
+  width: .62em;
+  height: .62em;
+  margin-left: .3em;
+  flex: 0 0 auto;
+  background-color: currentColor;
+  opacity: .72;
+  -webkit-mask: var(--ext-mask) no-repeat center / contain;
+  mask: var(--ext-mask) no-repeat center / contain;
+}
+.nav a:hover .ext-icon, .site-footer a:hover .ext-icon { opacity: 1; }
+
 /* ----------------------------------------------------- 4. top bar + header */
 
 .topbar {
@@ -315,11 +338,14 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-7) 0; }
 .nav a[aria-current="page"] { color: var(--white); font-weight: 600; }
 .nav a[aria-current="page"]::after { transform: scaleX(1); background: var(--brand-300); }
 
-.more-btn { display: inline-flex; align-items: center; gap: 6px; }
+/* Specificity matters here: `.nav .more-btn` sets display:inline-block, so
+   this has to match it or the chevron drops on to its own line. */
+.nav .more-btn { display: inline-flex; align-items: center; gap: 6px; }
 .more-btn .chev {
   display: block;
+  flex: 0 0 auto;
   width: 7px; height: 7px;
-  margin: -4px 0 0 2px;
+  margin: -3px 0 0 0;
   border-right: 1.6px solid currentColor;
   border-bottom: 1.6px solid currentColor;
   transform: rotate(45deg);
@@ -430,12 +456,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-7) 0; }
   .nav a::after { display: none; }
   .topbar--overlay { position: sticky; background: var(--navy); }
 
-  /* The bar moves out of the way going down the page and returns coming back
-     up, so a small screen is not permanently short a header's worth of room. */
-  .topbar.is-hidden { transform: translateY(-100%); }
-  /* The offer banner belongs to the top of the page. It does not come back
-     with the header. */
-  .topbar.is-stuck .promo { display: none; }
+  /* Stick the bar at minus the banner's height: the banner scrolls up out of
+     view with the page, and the menu row below it pins to the top. Nothing is
+     hidden abruptly and the menu is always reachable. */
+  .topbar { top: calc(-1 * var(--promo-h, 0px)); }
 }
 
 /* narrow phones: buy back vertical room in the bar itself */

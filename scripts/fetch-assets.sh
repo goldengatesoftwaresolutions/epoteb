@@ -18,6 +18,8 @@ logo.jpg	$IP/eyeartwork.jpg
 hero-lake-merritt.jpg	$IP/140520_8320_Lake_Merritt_Bridge_Super-HD_Panor.jpg
 dr-chew.jpg	$IP/Leils%20CHew%20Headshot%202026.jpg
 dr-wang.jpg	$IP/MW%20Solo_2020.jpg
+dr-pascal.jpg	$IP/SP%20Solo_2020.jpg
+dr-loman.png	$IP/blob-d154940.png
 gratitude-1.jpg	$IP/1.jpg
 gratitude-2.jpg	$IP/2.jpg
 gratitude-3.jpg	$IP/3.jpg
@@ -37,6 +39,7 @@ service-botox.jpg	$ST/7734e333e2b6ff30165f8d07eceaed59cc8f86f5f2b0f163beb36c6fe8
 service-optical.jpg	$ST/8021
 contact-lens-eye.jpg	$ST/w65xrjq
 surgical-services.jpg	$ST/86928
+dr-lin.jpg	$ST/DN1p3la
 EOF
 )
 

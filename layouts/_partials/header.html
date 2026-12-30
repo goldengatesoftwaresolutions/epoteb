@@ -20,7 +20,7 @@
           <li>
             <a href="{{ with .Page }}{{ .RelPermalink }}{{ else }}{{ .URL }}{{ end }}"
                {{ if and .Page (eq .Page $page) }}aria-current="page"{{ end }}
-               {{ if .Params.external }}target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
+               {{ if .Params.external }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}{{ if .Params.external }}<span class="ext-icon" aria-hidden="true"></span><span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>
           </li>
         {{ end }}
         <li class="more" hidden>

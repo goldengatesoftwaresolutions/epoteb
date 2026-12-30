@@ -68,7 +68,7 @@ publishDir = "public"
   pageRef = "/new-patients"
   weight = 40
 [[menus.main]]
-  name = "PAY YOUR BILL"
+  name = "Pay Your Bill"
   url = "https://weavebillpay.com/2e00af3c"
   weight = 50
   [menus.main.params]
@@ -111,7 +111,7 @@ publishDir = "public"
   pageRef = "/new-patients"
   weight = 30
 [[menus.footer]]
-  name = "PAY YOUR BILL"
+  name = "Pay Your Bill"
   url = "https://weavebillpay.com/2e00af3c"
   weight = 40
   [menus.footer.params]

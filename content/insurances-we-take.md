@@ -8,7 +8,7 @@ url: "/insurances-we-take"
 We want to provide you with affordable, high-quality treatment that fits your budget! Your treatment plan will include a breakdown of all applicable fees, and we will inform you of all costs before treatment is administered. We offer a variety of payment options to meet your needs. Our office accepts payments by cash, checks, and Visa, MasterCard, American Express and Discover credit cards.
 {{% /section %}}
 
-{{% section class="alt" title="2021 ALERT - Medicare Patients" %}}
+{{% section class="alt" title="2021 Alert — Medicare Patients" %}}
 Under Original Medicare, if the Part B deductible ($203 in 2021) applies, you must pay all costs (up to the Medicare-approved amount) until you meet the yearly Part B deductible.
 
 Visit Medicare.gov to get the 2021 Part B deductible.
@@ -43,5 +43,5 @@ Please verify that we are included on your plan's list of approved providers whe
 {{% section class="alt" title="Affordable Financing Options" %}}
 Don't let finances stand in your way of receiving the quality care you deserve! We are pleased to offer CareCredit Healthcare financing options with low monthly payments that make your treatment more affordable. This flexible payment option allows you to pay for your treatment over a period of time so you can focus on what matters most – staying healthy!
 
-Click [HERE](https://www.carecredit.com/) to Apply Online!
+[Apply online with CareCredit](https://www.carecredit.com/).
 {{% /section %}}

@@ -10,9 +10,9 @@ hideTitle: true
 
 # Access Patient Portal
 
-If you are a new patient, you can sign up easily by requesting an [ACTIVATION CODE](https://www.myhillchart.com/MyChart/signup).
+If you are a new patient, you can sign up easily by requesting an [activation code](https://www.myhillchart.com/MyChart/signup).
 
-Registered patients [CLICK HERE!](https://www.myhillchart.com/MyChart/Authentication/Login?)
+Registered patients can [sign in to the patient portal](https://www.myhillchart.com/MyChart/Authentication/Login?).
 
 Your message will be securely delivered to our staff.
 

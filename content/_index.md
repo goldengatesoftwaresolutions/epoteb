@@ -22,7 +22,7 @@ Our physicians also have many years of experience in prescribing eyeglasses or c
 We appreciate the trust you have placed in us. Your eyesight is a precious gift; at Eye Physicians of the East Bay, Your Vision is Our Focus.
 {{% /section %}}
 
-{{% section lead="SCHEDULE YOUR VISIT TODAY" center="true" sub="WE ARE HAPPY TO SEE YOU" %}}
+{{% section lead="Schedule your visit today" center="true" sub="We are happy to see you" %}}
 Our Ophthalmologists and Optometrists love new patients. Schedule your routine eye exam today and improve the way you see.
 
 {{< btn href="/appointment-form" text="Appointment Request" >}}

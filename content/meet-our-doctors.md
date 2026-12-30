@@ -2,7 +2,6 @@
 title: "Meet Our Doctors"
 description: "Meet the ophthalmologists and optometrists of Eye Physicians of the East Bay, serving Oakland and Lafayette with decades of experience."
 url: "/meet-our-doctors"
-hideTitle: true
 ---
 
 {{% section title="Ophthalmologists" wide="true" %}}
@@ -28,7 +27,7 @@ She has served as the department Chief of Ophthalmology at Summit Medical Center
 She enjoys international surgical eye missions and loves to travel and learn about different cultures.
 {{% /doctor %}}
 
-{{% doctor name="Leila Chew, M.D." %}}
+{{% doctor name="Leila Chew, M.D." image="dr-chew.jpg" %}}
 Dr. Chew graduated with distinction from Stanford University, where she earned a Bachelor of Science in Biological Chemistry and received the Stanford Women of Impact Award. She went on to earn her medical degree from the David Geffen School of Medicine at UCLA, where she was a Regents Scholar and was awarded the American Medical Women's Association Glasgow-Rubin Certificate of Commendation for graduating in the top ten percent of her medical school class. She completed her ophthalmology residency at the UCLA Stein Eye Institute, where she received extensive training in the medical and surgical management of complex ophthalmic conditions and emergencies.
 
 Dr. Chew practices comprehensive ophthalmology with a special interest in cataract surgery, including refractive cataract surgery using premium intraocular lenses and astigmatism-correcting techniques, as well as minimally invasive glaucoma surgery (MIGS). She is a member of the American Academy of Ophthalmology and the American Society of Cataract and Refractive Surgery. Dr. Chew is committed to providing compassionate and high-quality care. She enjoys building long-term relationships with her patients through thoughtful communication and shared decision-making to help each patient achieve their individual visual goals.

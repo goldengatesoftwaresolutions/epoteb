@@ -9,7 +9,7 @@ url: "/office-policies"
 
 We will check your eligibility and benefits prior to your appointment. If your insurance requires a co-payment and/or deductible, the applicable amounts will be due at the time of visit.
 
-Secure online payments can be made [HERE](https://pay.balancecollect.com/m/epoftheeb).
+[Make a secure online payment](https://pay.balancecollect.com/m/epoftheeb).
 
 <p><a href="/insurances-we-take">Find out more</a></p>
 

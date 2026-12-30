@@ -4,6 +4,9 @@
   <title>{{ if .IsHome }}{{ .Params.seoTitle | default (printf "Eye Doctor - %s" site.Title) }}{{ else }}{{ .Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <meta name="theme-color" content="#0e2a3f">
+  {{/* Reveal-on-scroll hides sections until JS shows them. Mark that JS is
+       running so the CSS only ever hides content it can also reveal. */}}
+  <script>document.documentElement.className += " js";</script>
   <link rel="canonical" href="{{ .Permalink }}">
 
   <meta property="og:type" content="website">

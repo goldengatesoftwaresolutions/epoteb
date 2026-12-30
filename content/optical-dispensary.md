@@ -14,11 +14,11 @@ hideTitle: true
 {{% section lead="To schedule an appointment, please call/text 510-893-4318 ext. 7" center="true" %}}
 Hours may be subject to change.
 
-**OAKLAND**
+**Oakland**
 
 Monday, Tuesday, Wednesday & Thursday 9:00am-5:00pm
 
-**LAFAYETTE**
+**Lafayette**
 
 Friday 9:00am-12:00pm
 

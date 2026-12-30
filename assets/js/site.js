@@ -153,9 +153,27 @@
         el.classList.add("is-in");
         io.unobserve(el);
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -4% 0px", threshold: 0 });
 
     targets.forEach(function (el) { io.observe(el); });
+
+    /* Safety net. A fast flick, an anchor jump or a restored scroll position
+       can outrun the observer and strand a section at opacity 0. Anything that
+       has reached or passed the viewport is revealed outright. */
+    function sweep() {
+      targets.forEach(function (el) {
+        if (el.classList.contains("is-in")) return;
+        /* Once the top edge has reached the foot of the viewport the section
+           has been seen, or been scrolled straight past. Either way it must
+           not be left invisible. */
+        if (el.getBoundingClientRect().top < window.innerHeight) {
+          el.classList.add("is-in");
+          io.unobserve(el);
+        }
+      });
+    }
+    window.addEventListener("scroll", sweep, { passive: true });
+    window.addEventListener("load", sweep);
   }
 
   /* ---- carousel --------------------------------------------------------- */

@@ -144,17 +144,19 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-7) 0; }
 
 /* ------------------------------------------------- 3. reveal-on-scroll */
 
-[data-reveal] {
+/* Only hide content when JS is running to bring it back. Without the .js
+   class (JS off, blocked, or failed to load) every section stays visible. */
+.js [data-reveal] {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease);
   will-change: opacity, transform;
 }
-[data-reveal].is-in { opacity: 1; transform: none; }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after {
     animation-duration: .001ms !important;
     animation-iteration-count: 1 !important;
@@ -767,9 +769,15 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-7) 0; }
 
 /* ------------------------------------------------------------- 9. doctors */
 
+/* The prose column caps at the reading measure, which left a doctor with a
+   portrait only ~380px of text while one without a portrait got the full
+   measure. These rows set their own width so both read the same. */
+.prose:has(.doctor) { max-width: none; }
+
 .doctor {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 260px minmax(0, var(--measure));
+  justify-content: center;
   gap: var(--s-7);
   align-items: start;
   padding-bottom: var(--s-8);
@@ -777,7 +785,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-7) 0; }
   border-bottom: 1px solid var(--line);
 }
 .doctor:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
-.doctor--noimg { grid-template-columns: 1fr; max-width: var(--measure); margin-inline: auto; }
+.doctor--noimg { grid-template-columns: minmax(0, var(--measure)); }
 .doctor > div:first-child { position: sticky; top: calc(var(--header-h) + var(--s-5)); }
 .doctor img {
   width: 100%;
@@ -1110,6 +1118,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-7) 0; }
 
 @media print {
   .topbar, .cta-band, .site-footer, .carousel-nav, .carousel-thumbs { display: none; }
+  /* a page that has not been scrolled must still print in full */
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; }
   body { background: #fff; font-size: 11pt; }
   .section { padding: 12pt 0; }
 }

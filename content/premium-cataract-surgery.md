@@ -5,7 +5,7 @@ url: "/premium-cataract-surgery"
 ---
 
 {{% section lead="Want more information?" center="true" %}}
-Text "SEE BRILLIANTLY" to 72000
+Text "See brilliantly" to 72000
 {{% /section %}}
 
 {{% section class="alt" title="Video" wide="true" center="true" %}}

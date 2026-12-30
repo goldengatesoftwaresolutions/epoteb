@@ -14,10 +14,28 @@
     if (h > 0) document.documentElement.style.setProperty("--header-h", h + "px");
   }
 
-  /* ---- solidify the header once the page scrolls ----------------------- */
+  /* ---- solidify the header, and move it aside on the way down ----------- */
+  var lastY = window.scrollY;
+
   function onScroll() {
     if (!topbar) return;
-    topbar.classList.toggle("is-stuck", window.scrollY > 24);
+    var y = window.scrollY;
+    topbar.classList.toggle("is-stuck", y > 24);
+
+    /* Only hide once the bar's own height has been passed, so the first few
+       pixels of scroll do not make it flicker; the 4px slack keeps momentum
+       scrolling from toggling it. An open menu always stays put. The CSS only
+       acts on .is-hidden below 1040px, so desktop is untouched. */
+    var navOpen = nav && nav.getAttribute("data-open") === "true";
+    var floor = Math.max(topbar.getBoundingClientRect().height, 60);
+    if (navOpen || y <= floor) {
+      topbar.classList.remove("is-hidden");
+    } else if (y > lastY + 4) {
+      topbar.classList.add("is-hidden");
+    } else if (y < lastY - 4) {
+      topbar.classList.remove("is-hidden");
+    }
+    lastY = y;
   }
 
   /* ---- mobile menu ------------------------------------------------------ */
@@ -28,6 +46,7 @@
       var open = nav.getAttribute("data-open") === "true";
       nav.setAttribute("data-open", String(!open));
       toggle.setAttribute("aria-expanded", String(!open));
+      if (topbar) topbar.classList.remove("is-hidden");
       measureHeader();
     });
   }

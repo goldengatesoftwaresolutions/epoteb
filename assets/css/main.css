@@ -170,7 +170,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-7) 0; }
   z-index: 50;
   background: var(--navy);
   color: var(--white);
-  transition: background var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+  transition: transform var(--fast) var(--ease),
+              background var(--fast) var(--ease),
+              box-shadow var(--fast) var(--ease);
 }
 .topbar.is-stuck { box-shadow: 0 1px 0 rgba(255,255,255,.08), var(--shadow-md); }
 
@@ -222,6 +224,16 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-7) 0; }
   min-height: var(--header-h);
   padding-top: var(--s-3);
   padding-bottom: var(--s-3);
+}
+
+/* brand + Menu button; one row that never wraps (see header.html) */
+.bar-row {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  flex-wrap: nowrap;
 }
 
 .brand {
@@ -388,7 +400,19 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-7) 0; }
   }
   .nav[data-open="true"] ~ .header-cta .btn { width: 100%; }
   .nav { flex-basis: 100%; margin-left: 0; display: none; }
-  .site-header .wrap { flex-wrap: wrap; min-height: 0; }
+  /* The brand absorbs the slack, so the Menu button can never be pushed on to
+     a second row. row-gap stays 0 so the open menu sits tight under the bar. */
+  .site-header .wrap {
+    flex-wrap: wrap;
+    min-height: 0;
+    column-gap: var(--s-3);
+    row-gap: 0;
+  }
+  .bar-row { flex: 1 1 100%; justify-content: space-between; }
+  /* shrink, never grow: a growing brand is what pushed the button down */
+  .brand { flex: 0 1 auto; min-width: 0; }
+  .brand-name { min-width: 0; overflow-wrap: break-word; }
+  .nav-toggle { flex: 0 0 auto; margin-left: var(--s-3); }
   .nav[data-open="true"] { display: block; animation: menu-in var(--fast) var(--ease); }
   .nav ul {
     flex-direction: column; align-items: stretch; justify-content: flex-start;
@@ -403,6 +427,23 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-7) 0; }
   }
   .nav a::after { display: none; }
   .topbar--overlay { position: sticky; background: var(--navy); }
+
+  /* The bar moves out of the way going down the page and returns coming back
+     up, so a small screen is not permanently short a header's worth of room. */
+  .topbar.is-hidden { transform: translateY(-100%); }
+  /* The offer banner belongs to the top of the page. It does not come back
+     with the header. */
+  .topbar.is-stuck .promo { display: none; }
+}
+
+/* narrow phones: buy back vertical room in the bar itself */
+@media (max-width: 560px) {
+  .brand img { height: 36px; }
+  .brand-name { font-size: 15.5px; }
+  .brand-name small { display: none; }
+  .nav-toggle { padding: 8px var(--s-3); font-size: 14px; }
+  .promo { font-size: 13px; }
+  .promo .wrap { gap: var(--s-2); }
 }
 
 /* ----------------------------------------------------------- 5. the hero */

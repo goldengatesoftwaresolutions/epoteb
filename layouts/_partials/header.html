@@ -1,13 +1,17 @@
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{{ partial "url.html" "/" }}">
-      {{ partial "image.html" (dict "name" "logo.jpg" "alt" "" "width" 74 "height" 50 "loading" "eager") }}
-      <span class="brand-name">{{ site.Title }}<small>{{ site.Params.tagline }}</small></span>
-    </a>
+    {{/* brand and toggle share a no-wrap row: on a narrow screen the brand
+         shrinks instead of pushing the Menu button to a second line */}}
+    <div class="bar-row">
+      <a class="brand" href="{{ partial "url.html" "/" }}">
+        {{ partial "image.html" (dict "name" "logo.jpg" "alt" "" "width" 74 "height" 50 "loading" "eager") }}
+        <span class="brand-name">{{ site.Title }}<small>{{ site.Params.tagline }}</small></span>
+      </a>
 
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-      <span class="bars" aria-hidden="true"></span> Menu
-    </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="bars" aria-hidden="true"></span> Menu
+      </button>
+    </div>
 
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
